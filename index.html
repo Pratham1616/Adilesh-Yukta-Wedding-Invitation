@@ -11,11 +11,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Jaini&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Jaini&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Yatra+One&display=swap"
     rel="stylesheet">
   <style>
     :root {
       --f-jaini: 'Jaini', 'Noto Serif Devanagari', serif;
+      --f-yatra: 'Yatra One', 'Noto Serif Devanagari', serif;
       --f-sans: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
       --f-serif: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', Georgia, serif;
       --f-calli: 'Amita', 'Tiro Devanagari Marathi', cursive;
@@ -347,8 +348,8 @@
     .intro-caption {
       position: relative;
       z-index: 3;
-      font: 700 clamp(0.95rem, 2.8vw, 1.18rem)/1.55 var(--f-calli);
-      letter-spacing: 0.01em;
+      font: 400 clamp(1.02rem, 3vw, 1.28rem)/1.5 var(--f-yatra);
+      letter-spacing: 0.02em;
       color: var(--maroon);
       opacity: 0;
       animation: fadeUp 0.9s 0.45s ease forwards;
@@ -656,9 +657,9 @@
     }
 
     .names {
-      font-family: var(--f-sans);
-      font-weight: 700;
-      font-size: clamp(2.5rem, 9.5vw, 4.6rem);
+      font-family: var(--f-yatra);
+      font-weight: 400;
+      font-size: clamp(2.65rem, 10vw, 4.9rem);
       line-height: 1.25;
       padding: 0.3em 0.15em 0.15em;
       margin: 0.15rem 0;
@@ -675,8 +676,8 @@
     }
 
     .names .amp {
-      font-family: var(--f-sans);
-      font-weight: 500;
+      font-family: var(--f-yatra);
+      font-weight: 400;
       font-style: normal;
       font-size: 0.78em;
       padding: 0 0.14em;
