@@ -119,9 +119,11 @@
       z-index: 60;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
+      min-width: 44px;
       height: 44px;
-      padding: 0 14px 0 11px;
+      padding: 0 12px;
       border-radius: 999px;
       border: 1.5px solid var(--gold);
       background: rgba(251, 242, 224, 0.88);
@@ -1245,8 +1247,9 @@
       #mute {
         top: calc(env(safe-area-inset-top, 0px) + 12px);
         left: 12px;
+        min-width: 40px;
         height: 40px;
-        padding: 0 12px 0 9px;
+        padding: 0 10px;
       }
     }
 
@@ -1304,6 +1307,8 @@
       <button id="skipIntro" class="cin" type="button">पुढे जा &rsaquo;</button>
     </div>
   </div>
+
+  <audio id="bgMusic" src="assets/wedding_song.mp3" autoplay loop playsinline preload="auto"></audio>
 
   <button id="mute" type="button" aria-label="मंगल संगीत चालू किंवा बंद करा" aria-pressed="false" title="मंगल संगीत">
     <svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
@@ -1980,7 +1985,7 @@
 
     const muteBtn = $("#mute");
     const muteIcon = $("#muteIcon");
-    const muteLabel = $("#muteLabel");
+    const muteLabel = document.getElementById("muteLabel");
     const ICON_OFF = `<path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>`;
     const ICON_ON = `<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>`;
 
@@ -1990,26 +1995,67 @@
       soundOn = on;
       muteBtn.classList.toggle("on", on);
       muteBtn.setAttribute("aria-pressed", String(on));
+      muteBtn.title = on ? "संगीत बंद करा (Pause/Mute)" : "संगीत सुरू करा (Play)";
       muteIcon.innerHTML = on ? ICON_ON : ICON_OFF;
-      muteLabel.textContent = on ? "आवाज चालू" : "आवाज बंद";
+      if (muteLabel) muteLabel.textContent = on ? "आवाज चालू" : "आवाज बंद";
     }
 
-    function setMusicPlaying(on) {
-      if (C.musicUrl) {
-        if (!customAudio) {
-          customAudio = new Audio(C.musicUrl);
-          customAudio.loop = true;
-          customAudio.preload = "auto";
+    function getAudio() {
+      if (!customAudio) {
+        const el = $("#bgMusic");
+        customAudio = el || new Audio(C.musicUrl);
+        if (C.musicUrl && customAudio.getAttribute("src") !== C.musicUrl) {
+          customAudio.src = C.musicUrl;
         }
+        customAudio.loop = true;
+        customAudio.preload = "auto";
+        customAudio.addEventListener("play", () => syncAudioUI(!customAudio.muted));
+        customAudio.addEventListener("pause", () => syncAudioUI(false));
+        customAudio.addEventListener("volumechange", () => syncAudioUI(!customAudio.paused && !customAudio.muted));
+      }
+      return customAudio;
+    }
+
+    function cleanupUnlock() {
+      ["touchend", "pointerup", "click", "keydown"].forEach(ev =>
+        window.removeEventListener(ev, unlockOnGesture, true)
+      );
+    }
+
+    function unlockOnGesture(e) {
+      if (userToggledMute) {
+        cleanupUnlock();
+        return;
+      }
+      if (e.target && e.target.closest && e.target.closest("#mute")) return;
+      setMusicPlaying(true, true);
+    }
+
+    function setMusicPlaying(on, fromUnlock = false) {
+      if (C.musicUrl) {
+        const audio = getAudio();
         if (on) {
-          const p = customAudio.play();
+          audio.muted = false;
+          const p = audio.play();
           if (p && typeof p.then === "function") {
-            p.then(() => syncAudioUI(true)).catch(() => syncAudioUI(false));
+            p.then(() => {
+              syncAudioUI(true);
+              cleanupUnlock();
+            }).catch(() => {
+              syncAudioUI(false);
+              if (!fromUnlock) {
+                ["touchend", "pointerup", "click", "keydown"].forEach(ev =>
+                  window.addEventListener(ev, unlockOnGesture, { capture: true, passive: true })
+                );
+              }
+            });
           } else {
-            syncAudioUI(true);
+            syncAudioUI(!audio.paused);
+            cleanupUnlock();
           }
         } else {
-          customAudio.pause();
+          audio.pause();
+          audio.muted = true;
           syncAudioUI(false);
         }
       } else {
@@ -2023,29 +2069,21 @@
 
     muteBtn.addEventListener("click", () => {
       userToggledMute = true;
-      setMusicPlaying(!soundOn);
+      cleanupUnlock();
+      const currentlyPlaying = C.musicUrl
+        ? (getAudio() && !getAudio().paused && !getAudio().muted)
+        : soundOn;
+      setMusicPlaying(!currentlyPlaying);
     });
 
-    /* Attempt autoplay on page load; if browser blocks unmuted autoplay, start on first user gesture */
+    /* Auto-start music as soon as the website loads */
     if (C.musicUrl) {
-      const cleanupUnlock = () => {
-        ["pointerdown", "touchstart", "click", "keydown"].forEach(ev =>
-          window.removeEventListener(ev, unlockOnGesture, true)
-        );
-      };
-      const unlockOnGesture = (e) => {
-        if (userToggledMute || soundOn) {
-          cleanupUnlock();
-          return;
-        }
-        if (e.target && e.target.closest && e.target.closest("#mute")) return;
-        cleanupUnlock();
+      const audio = getAudio();
+      if (!audio.paused && !audio.muted) {
+        syncAudioUI(true);
+      } else {
         setMusicPlaying(true);
-      };
-      setMusicPlaying(true);
-      ["pointerdown", "touchstart", "click", "keydown"].forEach(ev =>
-        window.addEventListener(ev, unlockOnGesture, { capture: true, passive: true })
-      );
+      }
     }
 
     /* Floating Lotus Petals & Golden Embers Canvas */
