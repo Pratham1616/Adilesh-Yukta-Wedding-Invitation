@@ -175,6 +175,11 @@
       display: flex;
       gap: 6px;
       pointer-events: none;
+      transition: opacity 0.85s ease;
+    }
+
+    body:not(.hero-ready) .bells {
+      opacity: 0;
     }
 
     .bell {
@@ -221,54 +226,35 @@
       padding: 3.5rem 1.25rem;
     }
 
-    /* ==================== FULLSCREEN HANDSHAKE INTRO ==================== */
+    /* ==================== UNIFIED FULLSCREEN HANDSHAKE HERO ==================== */
     body.intro-active {
       overflow: hidden;
     }
 
-    #intro {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
+    #hero {
+      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: calc(env(safe-area-inset-top, 0px) + 4.4rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 2rem);
-      text-align: center;
+      padding: calc(env(safe-area-inset-top, 0px) + 3.8rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 1.8rem);
       overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #f9eed9 0%, #f4e8d2 62%, #edd9b7 100%);
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+      background: radial-gradient(circle at 50% 48%, rgba(249, 238, 217, 0.92) 0%, rgba(244, 232, 210, 0.72) 65%, transparent 100%);
     }
 
-    #intro::before {
-      content: "";
-      position: fixed;
-      inset: 12px;
-      border: 1px solid rgba(182, 132, 55, 0.36);
-      outline: 1px solid rgba(182, 132, 55, 0.16);
-      outline-offset: -8px;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    #intro::after {
+    #hero::after {
       content: "";
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
-      background: radial-gradient(ellipse 90% 84% at 50% 50%, transparent 54%, rgba(244, 232, 210, 0.68) 84%, #f4e8d2 100%);
+      background:
+        linear-gradient(180deg, rgba(247, 235, 214, 0.72) 0%, transparent 22%, transparent 64%, rgba(243, 226, 195, 0.88) 90%),
+        radial-gradient(ellipse 90% 84% at 50% 50%, transparent 54%, rgba(244, 232, 210, 0.68) 84%, #f4e8d2 100%);
     }
 
-    #intro.done {
-      opacity: 0;
-      transform: scale(1.03);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    #introGif {
+    #heroGif {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -283,8 +269,8 @@
     }
 
     @media (orientation: portrait) {
-      #introGif {
-        top: 50%;
+      #heroGif {
+        top: 40%;
         bottom: auto;
         left: 0;
         width: 100%;
@@ -295,125 +281,78 @@
         mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.82) 18%, #000 32%, #000 68%, rgba(0, 0, 0, 0.82) 82%, transparent 100%);
       }
 
-      #intro::after {
-        background: radial-gradient(ellipse 96% 42% at 50% 50%, transparent 52%, rgba(244, 232, 210, 0.55) 78%, rgba(244, 232, 210, 0) 100%);
+      #hero::after {
+        background: radial-gradient(ellipse 96% 42% at 50% 40%, transparent 52%, rgba(244, 232, 210, 0.55) 78%, rgba(244, 232, 210, 0) 100%);
       }
     }
 
-    .intro-fx-layer {
+    .hero-fx-layer {
       position: absolute;
-      inset: 0;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
       z-index: 2;
       pointer-events: none;
     }
 
-    .intro-fx-layer .aura {
+    @media (orientation: portrait) {
+      .hero-fx-layer {
+        top: 40%;
+      }
+    }
+
+    .hero-fx-layer .aura {
       animation-delay: 0.95s;
     }
 
-    .intro-fx-layer .aura.b2 {
+    .hero-fx-layer .aura.b2 {
       animation-delay: 2.05s;
     }
 
-    .intro-top {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.3rem;
-      padding: 0.45rem 1.2rem;
-      border-radius: 999px;
-      background: radial-gradient(ellipse at center, rgba(244, 232, 210, 0.78) 0%, rgba(244, 232, 210, 0) 75%);
-      opacity: 0;
-      animation: fadeUp 0.8s 0.12s ease forwards;
-    }
-
-    .intro-blessing {
-      font: 400 clamp(1.05rem, 2.8vw, 1.32rem)/1.5 var(--f-jaini);
-      letter-spacing: 0.04em;
-      color: var(--gold-dark);
-    }
-
-    .intro-bottom {
-      position: relative;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.65rem 1.4rem 0.25rem;
-      background: radial-gradient(ellipse at center, rgba(244, 232, 210, 0.84) 0%, rgba(244, 232, 210, 0) 78%);
-    }
-
     .intro-caption {
-      position: relative;
+      position: absolute;
+      left: 1.25rem;
+      right: 1.25rem;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 2.4rem);
       z-index: 3;
       font: 400 clamp(1.02rem, 3vw, 1.26rem)/1.55 var(--f-serif);
       letter-spacing: 0.02em;
       color: var(--maroon);
       opacity: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(244, 232, 210, 0.84) 0%, rgba(244, 232, 210, 0) 78%);
+      padding: 0.4rem 1rem;
       animation: fadeUp 0.9s 0.45s ease forwards;
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    #skipIntro {
-      position: relative;
-      z-index: 3;
-      padding: 0.52rem 1.35rem;
-      border-radius: 999px;
-      border: 1px solid rgba(182, 132, 55, 0.55);
-      background: rgba(255, 252, 244, 0.88);
-      color: var(--gold-dark);
-      font: 600 0.78rem/1 var(--f-sans);
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      opacity: 0;
-      animation: fadeUp 0.8s 0.65s ease forwards;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
-    }
-
-    #skipIntro:hover {
-      background: var(--gold-pale);
-      color: var(--maroon);
-      transform: translateY(-1px);
-    }
-
-    #skipIntro:focus-visible {
-      outline: 3px solid var(--maroon);
-      outline-offset: 3px;
-    }
-
-    /* ==================== HERO ==================== */
-    #hero {
-      min-height: 100vh;
-      min-height: 100svh;
-      padding: 4.5rem 1.25rem 2.25rem;
-      overflow: hidden;
+    body.hero-ready .intro-caption {
+      opacity: 0 !important;
+      animation: none;
+      transform: translateY(-8px);
     }
 
     .rays {
       position: absolute;
       left: 50%;
-      top: 38%;
+      top: 50%;
       width: 150vmax;
       height: 150vmax;
       margin: -75vmax;
-      z-index: -2;
+      z-index: 0;
       opacity: 0;
       background: repeating-conic-gradient(rgba(231, 190, 106, 0.26) 0 4deg, transparent 4deg 15deg);
       -webkit-mask: radial-gradient(circle, #000 10%, transparent 42%);
       mask: radial-gradient(circle, #000 10%, transparent 42%);
+      animation: rayIn 1.4s 0.1s ease forwards, spin 100s linear infinite;
       pointer-events: none;
     }
 
-    #intro .rays {
-      top: 50%;
-      z-index: 0;
-      animation: rayIn 1.4s 0.1s ease forwards, spin 100s linear infinite;
-    }
-
-    body.hero-ready #hero .rays {
-      animation: rayIn 2s 0.1s ease forwards, spin 100s linear infinite;
+    @media (orientation: portrait) {
+      .rays {
+        top: 40%;
+      }
     }
 
     @keyframes rayIn {
@@ -429,21 +368,19 @@
     }
 
     .om-wrap {
+      position: relative;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
-      margin-bottom: 0.8rem;
+      gap: 0.35rem;
       opacity: 0;
-    }
-
-    body.hero-ready .om-wrap {
-      animation: fadeUp 0.85s 0.08s ease forwards;
+      animation: fadeUp 0.85s 0.1s ease forwards;
     }
 
     .om {
       font-family: var(--f-deva);
-      font-size: clamp(2.6rem, 7vw, 3.8rem);
+      font-size: clamp(2.5rem, 7vw, 3.6rem);
       color: var(--gold);
       line-height: 1;
       animation: omGlow 3.2s ease-in-out infinite;
@@ -466,109 +403,6 @@
       letter-spacing: 0.02em;
       color: var(--gold-dark);
       max-width: 560px;
-    }
-
-    /* Centerpiece Stage */
-    .stage {
-      position: relative;
-      width: min(70vw, 310px);
-      aspect-ratio: 1 / 1;
-      margin: 0.35rem auto 0.55rem;
-      display: grid;
-      place-items: center;
-      opacity: 0;
-    }
-
-    body.hero-ready .stage {
-      animation: artArrive 1.1s 0.16s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    }
-
-    .hero-photo-wrap {
-      position: relative;
-      z-index: 2;
-      width: 78%;
-      height: 78%;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid rgba(182, 132, 55, 0.78);
-      box-shadow: 0 0 0 6px rgba(231, 190, 106, 0.22), 0 14px 34px rgba(138, 31, 36, 0.16);
-      background: #fbf0d4;
-    }
-
-    .hero-photo-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      box-shadow: inset 0 0 22px rgba(182, 132, 55, 0.34);
-      background: radial-gradient(circle at 50% 45%, transparent 58%, rgba(246, 226, 179, 0.28) 100%);
-      pointer-events: none;
-    }
-
-    .hero-photo {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-      object-position: center 22%;
-      filter: saturate(0.95) contrast(1.03) sepia(0.08);
-    }
-
-    .stage-mandala {
-      position: absolute;
-      inset: -8%;
-      width: 116%;
-      height: 116%;
-      opacity: 0.34;
-      animation: spin 65s linear infinite reverse;
-      pointer-events: none;
-    }
-
-    .stage-halo {
-      position: absolute;
-      inset: 6%;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 224, 140, 0.52) 0%, rgba(231, 190, 106, 0.22) 48%, transparent 72%);
-      animation: haloPulse 3.5s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
-    @keyframes haloPulse {
-      from {
-        transform: scale(0.95);
-        opacity: 0.68;
-      }
-
-      to {
-        transform: scale(1.06);
-        opacity: 1;
-      }
-    }
-
-    .hero-art {
-      position: relative;
-      z-index: 2;
-      width: 92%;
-      height: 92%;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      border-radius: 50%;
-      filter: contrast(1.04) saturate(0.98);
-      -webkit-mask-image: radial-gradient(circle, #000 58%, transparent 97%);
-      mask-image: radial-gradient(circle, #000 58%, transparent 97%);
-      animation: artArrive 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    @keyframes artArrive {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.93);
-      }
-
-      to {
-        opacity: 1;
-        transform: none;
-      }
     }
 
     /* Spark bursts & Aura */
@@ -635,6 +469,15 @@
       }
     }
 
+    .hero-bottom {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: auto;
+    }
+
     .hero-copy {
       position: relative;
       z-index: 3;
@@ -650,11 +493,11 @@
       font-size: clamp(1rem, 2.8vw, 1.22rem);
       color: var(--gold-dark);
       opacity: 0;
-      margin-top: 24px;
+      margin-top: 0;
     }
 
     body.hero-ready .of {
-      animation: fadeUp 0.9s 0.28s ease forwards;
+      animation: fadeUp 0.85s 0.08s ease forwards;
     }
 
     .names {
@@ -662,8 +505,8 @@
       font-weight: 700;
       font-size: clamp(2.65rem, 10vw, 4.9rem);
       line-height: 1.25;
-      padding: 0.3em 0.15em 0.15em;
-      margin: 0.15rem 0;
+      padding: 0.12em 0.15em 0.1em;
+      margin: 0.1rem 0;
       background: linear-gradient(105deg, var(--maroon) 24%, var(--gold-bright) 48%, var(--maroon) 72%);
       background-size: 240% 100%;
       -webkit-background-clip: text;
@@ -673,7 +516,7 @@
     }
 
     body.hero-ready .names {
-      animation: fadeUp 1.05s 0.44s ease forwards, shim 6s 1.6s linear infinite;
+      animation: fadeUp 1s 0.24s ease forwards, shim 6s 1.4s linear infinite;
     }
 
     .names .amp {
@@ -1240,14 +1083,12 @@
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 660px) {
-
-      body::before,
-      #intro::before {
+      body::before {
         inset: 6px;
       }
 
-      #intro {
-        padding: 3.5rem 0.9rem 2.5rem;
+      #hero {
+        padding: calc(env(safe-area-inset-top, 0px) + 3.4rem) 0.9rem calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
       }
 
       section {
@@ -1309,12 +1150,7 @@
         transition: none !important;
       }
 
-      #intro {
-        display: none !important;
-      }
-
       .om-wrap,
-      .stage,
       .of,
       .names,
       .when,
@@ -1324,33 +1160,16 @@
         opacity: 1;
         transform: none;
       }
+
+      .intro-caption {
+        display: none !important;
+      }
     }
   </style>
 </head>
 
 <body class="intro-active">
   <canvas id="fx" aria-hidden="true"></canvas>
-
-  <!-- FULLSCREEN HANDSHAKE OPENING OVERLAY -->
-  <div id="intro" role="dialog" aria-modal="true" aria-label="शुभमंगल आशीर्वाद">
-    <img id="introGif" src="assets/shiv_parvati_hands_3.gif"
-      alt="भगवान श्री महादेव व माता पार्वती यांच्या पवित्र हस्तमिलापाचे चित्र">
-    <div class="rays" aria-hidden="true"></div>
-    <div class="intro-fx-layer" aria-hidden="true">
-      <div class="aura"></div>
-      <div class="aura b2"></div>
-    </div>
-
-    <div class="intro-top">
-      <div class="om" aria-hidden="true">ॐ</div>
-      <p class="intro-blessing">॥ शुभविवाह ॥</p>
-    </div>
-
-    <div class="intro-bottom">
-      <p class="intro-caption">भगवान श्री महादेव व माता पार्वती यांच्या आशीर्वादाने</p>
-      <!-- <button id="skipIntro" class="cin" type="button">पुढे जा &rsaquo;</button> -->
-    </div>
-  </div>
 
   <audio id="bgMusic" src="assets/wedding_song.mp3" autoplay loop playsinline preload="auto"></audio>
 
@@ -1367,45 +1186,33 @@
   <div class="bells" aria-hidden="true"></div>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO (UNIFIED FULLSCREEN HANDSHAKE + COUPLE COPY) -->
     <section id="hero">
+      <img id="heroGif" src="assets/shiv_parvati_hands_3.gif"
+        alt="भगवान श्री महादेव व माता पार्वती यांच्या पवित्र हस्तमिलापाचे चित्र">
       <div class="rays" aria-hidden="true"></div>
+      <div class="hero-fx-layer" aria-hidden="true">
+        <div class="aura"></div>
+        <div class="aura b2"></div>
+      </div>
 
       <div class="om-wrap">
         <div class="om" aria-hidden="true">ॐ</div>
         <p class="eyebrow">॥ श्री गणेशाय नमः ॥</p>
       </div>
 
-      <div class="stage" aria-label="आदिलेश आणि युक्ता यांचे छायाचित्र">
-        <svg class="stage-mandala" viewBox="0 0 200 200" fill="none" aria-hidden="true">
-          <circle cx="100" cy="100" r="94" stroke="#b68437" stroke-width="0.7" stroke-dasharray="3 4" />
-          <circle cx="100" cy="100" r="82" stroke="#b68437" stroke-width="0.5" />
-          <g stroke="#b68437" stroke-width="0.7" opacity="0.75">
-            <path d="M100 6 Q110 22 100 32 Q90 22 100 6Z" />
-            <path d="M100 194 Q110 178 100 168 Q90 178 100 194Z" />
-            <path d="M6 100 Q22 110 32 100 Q22 90 6 100Z" />
-            <path d="M194 100 Q178 110 168 100 Q178 90 194 100Z" />
-            <path d="M33.5 33.5 Q48 39 50 50 Q39 48 33.5 33.5Z" />
-            <path d="M166.5 33.5 Q152 39 150 50 Q161 48 166.5 33.5Z" />
-            <path d="M33.5 166.5 Q48 161 50 150 Q39 152 33.5 166.5Z" />
-            <path d="M166.5 166.5 Q152 161 150 150 Q161 152 166.5 166.5Z" />
-          </g>
-        </svg>
-        <div class="stage-halo" aria-hidden="true"></div>
-        <div class="aura" aria-hidden="true"></div>
-        <div class="hero-photo-wrap">
-          <img class="hero-photo" id="heroPhoto" src="assets/hs_5.jpg" alt="आदिलेश आणि युक्ता">
+      <p class="intro-caption">भगवान श्री महादेव व माता पार्वती यांच्या आशीर्वादाने</p>
+
+      <div class="hero-bottom">
+        <div class="hero-copy">
+          <p class="of cin">शुभविवाह सोहळा</p>
+          <h1 class="names script" id="names"></h1>
+          <p class="when cin" id="whenTxt"></p>
         </div>
-      </div>
 
-      <div class="hero-copy">
-        <p class="of cin">शुभविवाह सोहळा</p>
-        <h1 class="names script" id="names"></h1>
-        <p class="when cin" id="whenTxt"></p>
+        <button class="scroll cin" type="button" id="scrollCue"
+          aria-label="निमंत्रण पाहण्यासाठी खाली स्क्रोल करा">निमंत्रण पाहण्यासाठी खाली स्क्रोल करा</button>
       </div>
-
-      <button class="scroll cin" type="button" id="scrollCue"
-        aria-label="निमंत्रण पाहण्यासाठी खाली स्क्रोल करा">निमंत्रण पाहण्यासाठी खाली स्क्रोल करा</button>
     </section>
 
     <!-- INVITATION & FAMILIES -->
@@ -1699,8 +1506,8 @@
   </svg>`;
     $(".bells").innerHTML = bellSvg.repeat(3);
 
-    /* Spark bursts & Fullscreen Handshake Intro sequence */
-    function burst(n, sel = ".stage") {
+    /* Spark bursts & Fullscreen Handshake Hero sequence */
+    function burst(n, sel = ".hero-fx-layer") {
       const st = $(sel);
       if (!st || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       for (let i = 0; i < n; i++) {
@@ -1717,16 +1524,14 @@
     }
 
     (() => {
-      const intro = $("#intro");
-      const introGif = $("#introGif");
-      const skipBtn = $("#skipIntro");
+      const heroGif = $("#heroGif");
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let introDone = false;
       let sequenceStarted = false;
       let timers = [];
       let safetyTimer = null;
 
-      function finishIntro(instant = false) {
+      function revealHeroCopy() {
         if (introDone) return;
         introDone = true;
         clearTimeout(safetyTimer);
@@ -1734,21 +1539,10 @@
         timers = [];
         document.body.classList.remove("intro-active");
         document.body.classList.add("hero-ready");
-        if (intro) {
-          if (instant) {
-            intro.hidden = true;
-          } else {
-            intro.classList.add("done");
-            setTimeout(() => { intro.hidden = true; }, 950);
-          }
-        }
-        if (!instant) {
-          setTimeout(() => burst(22, "#hero .stage"), 380);
-        }
       }
 
-      if (reduceMotion || !intro || !introGif) {
-        finishIntro(true);
+      if (reduceMotion || !heroGif) {
+        revealHeroCopy();
         return;
       }
 
@@ -1757,33 +1551,31 @@
         sequenceStarted = true;
         clearTimeout(safetyTimer);
 
-        /* 30 frames x 100ms = 3000ms single GIF cycle + 550ms clasp bloom hold */
-        timers.push(setTimeout(() => burst(28, "#intro .intro-fx-layer"), 1350));
+        /* 30 frames x 100ms = 3000ms single GIF cycle; keep completed handshake visible in hero */
+        timers.push(setTimeout(() => burst(28, ".hero-fx-layer"), 1350));
         timers.push(setTimeout(() => {
-          burst(44, "#intro .intro-fx-layer");
-          const fxLayer = $("#intro .intro-fx-layer");
+          burst(44, ".hero-fx-layer");
+          const fxLayer = $(".hero-fx-layer");
           if (fxLayer) {
             const a = document.createElement("div");
             a.className = "aura x";
             fxLayer.appendChild(a);
           }
         }, 2750));
-        timers.push(setTimeout(() => finishIntro(false), 3550));
+        timers.push(setTimeout(revealHeroCopy, 3250));
       }
 
-      if (introGif.complete && introGif.naturalWidth > 0) {
+      if (heroGif.complete && heroGif.naturalWidth > 0) {
         scheduleGifSequence();
       } else {
-        introGif.addEventListener("load", scheduleGifSequence, { once: true });
-        introGif.addEventListener("error", () => finishIntro(true), { once: true });
+        heroGif.addEventListener("load", scheduleGifSequence, { once: true });
+        heroGif.addEventListener("error", revealHeroCopy, { once: true });
       }
 
-      /* Safety cap if the 3.5MB GIF takes longer to download */
-      safetyTimer = setTimeout(() => finishIntro(false), 6800);
-
-      skipBtn?.addEventListener("click", () => finishIntro(false));
+      /* Safety cap if the 4MB GIF takes longer to download */
+      safetyTimer = setTimeout(revealHeroCopy, 6500);
       window.addEventListener("keydown", (e) => {
-        if (!introDone && e.key === "Escape") finishIntro(false);
+        if (!introDone && e.key === "Escape") revealHeroCopy();
       });
     })();
 
