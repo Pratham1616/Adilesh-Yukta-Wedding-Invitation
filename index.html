@@ -233,7 +233,7 @@
       padding: calc(env(safe-area-inset-top, 0px) + 4.4rem) 1.25rem calc(env(safe-area-inset-bottom, 0px) + 2rem);
       text-align: center;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #1d1914 0%, #16120e 70%, #0f0c09 100%);
+      background: radial-gradient(circle at 50% 50%, #f9eed9 0%, #f4e8d2 62%, #edd9b7 100%);
       transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
     }
 
@@ -241,11 +241,20 @@
       content: "";
       position: fixed;
       inset: 12px;
-      border: 1px solid rgba(231, 190, 106, 0.32);
-      outline: 1px solid rgba(231, 190, 106, 0.14);
+      border: 1px solid rgba(182, 132, 55, 0.36);
+      outline: 1px solid rgba(182, 132, 55, 0.16);
       outline-offset: -8px;
       z-index: 4;
       pointer-events: none;
+    }
+
+    #intro::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: radial-gradient(ellipse 90% 84% at 50% 50%, transparent 54%, rgba(244, 232, 210, 0.68) 84%, #f4e8d2 100%);
     }
 
     #intro.done {
@@ -265,13 +274,21 @@
       display: block;
       z-index: 1;
       pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.6) 80%, transparent 100%);
+      mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 58%, rgba(0, 0, 0, 0.6) 80%, transparent 100%);
     }
 
     @media (orientation: portrait) {
       #introGif {
         object-fit: contain;
-        -webkit-mask-image: linear-gradient(180deg, transparent 8%, #000 28%, #000 72%, transparent 92%);
-        mask-image: linear-gradient(180deg, transparent 8%, #000 28%, #000 72%, transparent 92%);
+        -webkit-mask-image:
+          linear-gradient(180deg, transparent 10%, #000 30%, #000 70%, transparent 90%),
+          radial-gradient(ellipse 94% 58% at 50% 50%, #000 52%, transparent 98%);
+        -webkit-mask-composite: source-in;
+        mask-image:
+          linear-gradient(180deg, transparent 10%, #000 30%, #000 70%, transparent 90%),
+          radial-gradient(ellipse 94% 58% at 50% 50%, #000 52%, transparent 98%);
+        mask-composite: intersect;
       }
     }
 
@@ -299,7 +316,7 @@
       gap: 0.3rem;
       padding: 0.45rem 1.2rem;
       border-radius: 999px;
-      background: radial-gradient(ellipse at center, rgba(21, 17, 13, 0.72) 0%, rgba(21, 17, 13, 0) 75%);
+      background: radial-gradient(ellipse at center, rgba(244, 232, 210, 0.78) 0%, rgba(244, 232, 210, 0) 75%);
       opacity: 0;
       animation: fadeUp 0.8s 0.12s ease forwards;
     }
@@ -307,8 +324,7 @@
     .intro-blessing {
       font: 600 clamp(0.85rem, 2.5vw, 1.05rem)/1.5 var(--f-deva);
       letter-spacing: 0.04em;
-      color: var(--gold-bright);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      color: var(--gold-dark);
     }
 
     .intro-bottom {
@@ -319,7 +335,7 @@
       align-items: center;
       gap: 0.75rem;
       padding: 0.65rem 1.4rem 0.25rem;
-      background: radial-gradient(ellipse at center, rgba(21, 17, 13, 0.78) 0%, rgba(21, 17, 13, 0) 78%);
+      background: radial-gradient(ellipse at center, rgba(244, 232, 210, 0.84) 0%, rgba(244, 232, 210, 0) 78%);
     }
 
     .intro-caption {
@@ -327,8 +343,7 @@
       z-index: 3;
       font: 600 clamp(0.95rem, 2.8vw, 1.2rem)/1.5 var(--f-deva);
       letter-spacing: 0.02em;
-      color: var(--paper-1);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+      color: var(--maroon);
       opacity: 0;
       animation: fadeUp 0.9s 0.45s ease forwards;
     }
@@ -338,9 +353,9 @@
       z-index: 3;
       padding: 0.52rem 1.35rem;
       border-radius: 999px;
-      border: 1px solid rgba(231, 190, 106, 0.58);
-      background: rgba(21, 17, 13, 0.76);
-      color: var(--gold-bright);
+      border: 1px solid rgba(182, 132, 55, 0.55);
+      background: rgba(255, 252, 244, 0.88);
+      color: var(--gold-dark);
       font: 600 0.78rem/1 var(--f-sans);
       letter-spacing: 0.04em;
       cursor: pointer;
@@ -350,8 +365,8 @@
     }
 
     #skipIntro:hover {
-      background: var(--gold-bright);
-      color: var(--maroon-deep);
+      background: var(--gold-pale);
+      color: var(--maroon);
       transform: translateY(-1px);
     }
 
@@ -1301,7 +1316,7 @@
 
   <!-- FULLSCREEN HANDSHAKE OPENING OVERLAY -->
   <div id="intro" role="dialog" aria-modal="true" aria-label="शुभमंगल आशीर्वाद">
-    <img id="introGif" src="assets/shiv_parvati_hands_2.gif"
+    <img id="introGif" src="assets/shiv_parvati_hands_3.gif"
       alt="भगवान श्री महादेव व माता पार्वती यांच्या पवित्र हस्तमिलापाचे चित्र">
     <div class="rays" aria-hidden="true"></div>
     <div class="intro-fx-layer" aria-hidden="true">
@@ -1911,8 +1926,10 @@
       return customAudio;
     }
 
+    const UNLOCK_EVENTS = ["pointerdown", "touchstart", "touchend", "pointerup", "click", "keydown"];
+
     function cleanupUnlock() {
-      ["touchend", "pointerup", "click", "keydown"].forEach(ev =>
+      UNLOCK_EVENTS.forEach(ev =>
         window.removeEventListener(ev, unlockOnGesture, true)
       );
     }
@@ -1939,7 +1956,7 @@
             }).catch(() => {
               syncAudioUI(false);
               if (!fromUnlock) {
-                ["touchend", "pointerup", "click", "keydown"].forEach(ev =>
+                UNLOCK_EVENTS.forEach(ev =>
                   window.addEventListener(ev, unlockOnGesture, { capture: true, passive: true })
                 );
               }
@@ -1978,6 +1995,9 @@
         syncAudioUI(true);
       } else {
         setMusicPlaying(true);
+        audio.addEventListener("canplay", () => {
+          if (!userToggledMute && audio.paused) setMusicPlaying(true);
+        }, { once: true });
       }
     }
 
