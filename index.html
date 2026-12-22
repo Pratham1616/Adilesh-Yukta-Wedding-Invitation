@@ -11,15 +11,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Amita:wght@400;700&family=Jaini&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600;700&family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&display=swap"
     rel="stylesheet">
   <style>
     :root {
-      --f-sans: 'Noto Sans Devanagari', 'Poppins', system-ui, -apple-system, sans-serif;
-      --f-serif: 'Noto Serif Devanagari', 'Cormorant Garamond', Georgia, serif;
-      --f-script: 'Noto Serif Devanagari', 'Great Vibes', serif;
-      --f-display: 'Noto Serif Devanagari', 'Cinzel', Georgia, serif;
-      --f-deva: 'Noto Serif Devanagari', serif;
+      --f-jaini: 'Jaini', 'Noto Serif Devanagari', serif;
+      --f-sans: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      --f-serif: 'Tiro Devanagari Marathi', 'Noto Serif Devanagari', Georgia, serif;
+      --f-calli: 'Amita', 'Tiro Devanagari Marathi', cursive;
+      --f-script: 'Jaini', 'Amita', 'Noto Serif Devanagari', serif;
+      --f-display: 'Rozha One', 'Noto Serif Devanagari', Georgia, serif;
+      --f-deva: 'Jaini', 'Noto Serif Devanagari', serif;
 
       --paper-1: #fbf2e0;
       --paper-2: #f3e2c3;
@@ -91,12 +93,12 @@
 
     .script {
       font-family: var(--f-script);
-      font-weight: 700;
+      font-weight: 400;
     }
 
     .cin {
       font-family: var(--f-display);
-      font-weight: 600;
+      font-weight: 400;
     }
 
     .serif {
@@ -326,7 +328,7 @@
     }
 
     .intro-blessing {
-      font: 600 clamp(0.85rem, 2.5vw, 1.05rem)/1.5 var(--f-deva);
+      font: 400 clamp(1.05rem, 2.8vw, 1.32rem)/1.5 var(--f-jaini);
       letter-spacing: 0.04em;
       color: var(--gold-dark);
     }
@@ -345,8 +347,8 @@
     .intro-caption {
       position: relative;
       z-index: 3;
-      font: 600 clamp(0.95rem, 2.8vw, 1.2rem)/1.5 var(--f-deva);
-      letter-spacing: 0.02em;
+      font: 700 clamp(0.95rem, 2.8vw, 1.18rem)/1.55 var(--f-calli);
+      letter-spacing: 0.01em;
       color: var(--maroon);
       opacity: 0;
       animation: fadeUp 0.9s 0.45s ease forwards;
@@ -458,8 +460,8 @@
     }
 
     .eyebrow {
-      font: 600 clamp(0.84rem, 2.5vw, 1.02rem)/1.5 var(--f-deva);
-      letter-spacing: 0.03em;
+      font: 700 clamp(0.88rem, 2.5vw, 1.06rem)/1.55 var(--f-calli);
+      letter-spacing: 0.02em;
       color: var(--gold-dark);
       max-width: 560px;
     }
@@ -640,11 +642,13 @@
     }
 
     .of {
-      letter-spacing: 0.05em;
-      font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+      font-family: var(--f-calli);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: clamp(1rem, 2.8vw, 1.22rem);
       color: var(--gold-dark);
       opacity: 0;
-      margin-top: 10px;
+      margin-top: 24px;
     }
 
     body.hero-ready .of {
@@ -652,7 +656,7 @@
     }
 
     .names {
-      font-size: clamp(2.5rem, 9.5vw, 4.7rem);
+      font-size: clamp(2.8rem, 10.5vw, 5.2rem);
       line-height: 1.25;
       padding: 0.3em 0.15em 0.15em;
       margin: 0.15rem 0;
@@ -669,10 +673,11 @@
     }
 
     .names .amp {
-      font-family: var(--f-serif);
+      font-family: var(--f-calli);
+      font-weight: 400;
       font-style: normal;
-      font-size: 0.82em;
-      padding: 0 0.12em;
+      font-size: 0.72em;
+      padding: 0 0.14em;
     }
 
     @keyframes shim {
@@ -695,8 +700,10 @@
 
     .when {
       opacity: 0;
-      letter-spacing: 0.03em;
-      font-size: clamp(0.9rem, 2.6vw, 1.08rem);
+      font-family: var(--f-sans);
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      font-size: clamp(0.9rem, 2.6vw, 1.05rem);
       color: var(--muted);
     }
 
@@ -794,17 +801,18 @@
     }
 
     .ornament .deva {
-      letter-spacing: 0.02em;
-      font-size: 1.08rem;
+      font-family: var(--f-jaini);
+      letter-spacing: 0.03em;
+      font-size: 1.32rem;
       color: var(--maroon);
     }
 
     h2.section-script {
       font-family: var(--f-script);
-      font-weight: 700;
-      font-size: clamp(2rem, 6vw, 2.9rem);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 6.8vw, 3.3rem);
       color: var(--maroon);
-      line-height: 1.28;
+      line-height: 1.3;
       margin-bottom: 0.7rem;
     }
 
@@ -967,14 +975,14 @@
 
     /* ==================== SAVE THE DATE & COUNTDOWN ==================== */
     .save-kicker {
-      font: 600 1.02rem/1.4 var(--f-display);
+      font: 400 1.22rem/1.4 var(--f-display);
       letter-spacing: 0.04em;
       color: var(--maroon);
       margin-top: 0.4rem;
     }
 
     .big-day {
-      font: 700 clamp(4.2rem, 16vw, 6.2rem)/1 var(--f-display);
+      font: 400 clamp(4.6rem, 17vw, 6.8rem)/1 var(--f-display);
       background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 55%, var(--gold-dark) 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -984,8 +992,8 @@
     }
 
     .big-month {
-      font: 600 clamp(1.1rem, 3vw, 1.38rem)/1.3 var(--f-display);
-      letter-spacing: 0.06em;
+      font: 400 clamp(1.25rem, 3.4vw, 1.55rem)/1.3 var(--f-display);
+      letter-spacing: 0.04em;
       color: var(--maroon);
     }
 
@@ -1021,7 +1029,7 @@
 
     .cd strong {
       display: block;
-      font: 600 clamp(1.4rem, 5.5vw, 2.05rem)/1.1 var(--f-display);
+      font: 400 clamp(1.6rem, 6vw, 2.25rem)/1.1 var(--f-display);
       font-variant-numeric: tabular-nums;
       color: var(--maroon);
     }
@@ -1094,9 +1102,10 @@
 
     /* ==================== WEDDING CELEBRATIONS (4 EVENTS) ==================== */
     .events-sub {
-      font-family: var(--f-serif);
+      font-family: var(--f-calli);
+      font-weight: 400;
       font-style: normal;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       color: var(--muted);
       margin: -0.2rem auto 1.6rem;
     }
@@ -1154,7 +1163,7 @@
     }
 
     .event h3 {
-      font: 600 1.14rem/1.35 var(--f-display);
+      font: 400 1.24rem/1.35 var(--f-display);
       letter-spacing: 0.02em;
       color: var(--maroon);
       margin-top: 0.2rem;
@@ -1179,14 +1188,14 @@
 
     /* ==================== THANK YOU & FOOTER ==================== */
     .sign-kicker {
-      font: 600 0.92rem/1.4 var(--f-display);
-      letter-spacing: 0.03em;
+      font: 700 0.98rem/1.4 var(--f-calli);
+      letter-spacing: 0.02em;
       color: var(--gold-dark);
     }
 
     .sign {
       margin-top: 0.5rem;
-      font-size: clamp(2.1rem, 7vw, 3rem);
+      font-size: clamp(2.4rem, 7.8vw, 3.4rem);
       color: var(--maroon);
       line-height: 1.28;
     }
@@ -1544,7 +1553,7 @@
           उपस्थित राहून वधू-वरास शुभाशीर्वाद द्यावेत, ही नम्र विनंती.
         </p>
         <p class="sign-kicker">सस्नेह निमंत्रक</p>
-        <div class="sign script">पष्टे परिवार व आप्तेष्ट</div>
+        <div class="sign script">पष्टे परिवार व आप्तेष्ट <br> पाटील परिवार व आप्तेष्ट </div>
 
         <div class="art sm" aria-hidden="true">
           <i class="halo"></i>
